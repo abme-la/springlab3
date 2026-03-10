@@ -12,39 +12,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@Repository
-public class CompanyDao {
-
-    @PersistenceContext
-    private EntityManager em;
-
-    @Transactional
-    public Company create(Company Company) {
-        em.persist(Company);
-        return  Company;
-    }
-
-    @Transactional
-    public Company update(Company Company) {
-        return em.merge(Company);
-    }
-
-    public Company findById(Long id) {
-        return em.find(Company.class, id);
-    }
-
-    @Transactional
-    public void deleteById(Long id) {
-        em.remove(findById(id));
-        //em.createQuery("DELETE FROM Company e WHERE e.id = :id").setParameter("id", id).executeUpdate();
-        //em.createNamedQuery("Company.deleteById").setParameter("id",id).executeUpdate();
-    }
-
-    public List<Company> findAll() {
-        return em.createQuery("SELECT c FROM Company c", Company.class).getResultList();
-        //CriteriaBuilder cb = em.getCriteriaBuilder();
-        //CriteriaBuilder<Company> cq = cb.createQuery(Company.class);
-    }
+public class CompanyDao extends AbstractDao<Company> {
 
     public List<Company> findAllWithEmployees() {
         CriteriaBuilder cb = em.getCriteriaBuilder();
@@ -53,5 +21,10 @@ public class CompanyDao {
         cq.select(root);
         root.fetch("employees", JoinType.LEFT);
         return em.createQuery(cq).getResultList();
+    }
+
+    @Override
+    protected Class<Company> getManagedClass() {
+        return Company.class;
     }
 }
