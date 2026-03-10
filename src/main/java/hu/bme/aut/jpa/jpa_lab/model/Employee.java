@@ -1,13 +1,11 @@
 package hu.bme.aut.jpa.jpa_lab.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@NamedQuery(name = "Employee.deleteById", query = "DELETE FROM Employee e WHERE e.id = :id")
 @Entity
 public class Employee {
     @Id
@@ -17,6 +15,9 @@ public class Employee {
     private String job;
     private int salary;
     private LocalDateTime workStart;
+
+    @ManyToOne
+    private Company company;
 
     public Employee() {}
 
@@ -64,6 +65,14 @@ public class Employee {
         this.workStart = workStart;
     }
 
+    public Company getCompany() {
+        return company;
+    }
+
+    public void setCompany(Company company) {
+        this.company = company;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Employee employee)) return false;
@@ -73,5 +82,16 @@ public class Employee {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", job='" + job + '\'' +
+                ", salary=" + salary +
+                ", workStart=" + workStart +
+                '}';
     }
 }
